@@ -44,7 +44,7 @@ def bold_me(authors):
 
 def vshort(p):
     if p["kind"] == "preprint":
-        return "arXiv'%02d" % (p["year"] % 100)
+        return "%s'%02d" % (p.get("server", "arXiv"), p["year"] % 100)
     if p["venue"].startswith("SemEval"):
         return "SemEval@NAACL'%02d" % (p["year"] % 100) if False else "NAACL'%02d" % (p["year"] % 100)
     v = p["venue"].replace(" D&B", "").replace(" (Oral)", "")

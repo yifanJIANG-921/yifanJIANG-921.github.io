@@ -263,7 +263,7 @@ PAPERS = [
          title="Enhancing Structural Mapping with LLM-derived Abstractions for Analogical Reasoning in Narratives",
          authors="Mohammadhossein Khojasteh, Yifan Jiang, Stefano De Giorgis, Frank van Harmelen, Filip Ilievski", img=P + "structmap.jpg",
          links=[("Paper", "https://arxiv.org/abs/2603.29997")]),
-    dict(key="halluc", short="Hallucination Taxonomy", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
+    dict(key="halluc", server="SSRN", short="Hallucination Taxonomy", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
          title="Rethinking Hallucinations in LLMs, VLMs, and MLLMs: A Cognitive-Inspired Taxonomy and Survey",
          authors="Shao-Jun Xia*, Yifan Jiang*, Xiaoyang Chen, Yizhuo He, Zitong Li, Zhongwei Wan, Anlan Sun, Hao Zheng, Jay Pujara", img=None,
          links=[("Paper", "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5731427")]),
