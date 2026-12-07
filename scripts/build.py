@@ -51,7 +51,7 @@ def vshort(p):
     if not m:
         return v
     name = m.group(1).replace("Computational Visual Media", "CVM").replace("SemEval", "SemEval@NAACL").strip()
-    return "%s'%s%s" % (name, m.group(3), m.group(4).replace(" Findings", " Find."))
+    return "%s'%s%s" % (name, m.group(3), m.group(4).replace(" Findings", ""))
 
 
 def badges(tag, prefix):
