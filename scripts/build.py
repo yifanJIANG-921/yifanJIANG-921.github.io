@@ -16,6 +16,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import site_data as D  # noqa: E402
 
 esc = html.escape
+import time
+VER = str(int(time.time()))
 ME = "Yifan Jiang"
 
 ICONS = {
@@ -39,6 +41,36 @@ def bold_me(authors):
     return s.replace(ME, "<b>%s</b>" % ME)
 
 
+def vshort(p):
+    if p["kind"] == "preprint":
+        return "arXiv'%02d" % (p["year"] % 100)
+    if p["venue"].startswith("SemEval"):
+        return "SemEval@NAACL'%02d" % (p["year"] % 100) if False else "NAACL'%02d" % (p["year"] % 100)
+    v = p["venue"].replace(" D&B", "").replace(" (Oral)", "")
+    m = re.match(r"(.*?)\s*(?:@\s*)?(?:NAACL\s*)?(20(\d\d))(.*)", v)
+    if not m:
+        return v
+    name = m.group(1).replace("Computational Visual Media", "CVM").replace("SemEval", "SemEval@NAACL").strip()
+    return "%s'%s%s" % (name, m.group(3), m.group(4).replace(" Findings", " Find."))
+
+
+def badges(tag, prefix):
+    ps = sorted([p for p in D.PAPERS if tag in p["tags"]], key=lambda p: (-p["year"], p["kind"] == "preprint"))
+    return "".join('<a class="bdg" href="%spub/#%s" title="%s"><span class="l">%s</span><span class="r">%s</span></a>' % (
+        prefix, p["key"], esc(p["title"]), esc(p["short"]), esc(vshort(p))) for p in ps)
+
+
+NEWS_ICON = [("#1", "🏆"), ("Area Chair", "⭐"), ("talk", "🎤"), ("featured", "📰"), ("Organized", "🧩"),
+             ("Released", "🚀"), ("internship", "💼"), ("accepted", "🎉")]
+
+
+def news_icon(h):
+    for k, e in NEWS_ICON:
+        if k in h:
+            return e
+    return "📌"
+
+
 def head(title, desc, prefix):
     return """<!doctype html>
 <html lang="en">
@@ -57,11 +89,11 @@ def head(title, desc, prefix):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}assets/site/style.css">
+<link rel="stylesheet" href="{p}assets/site/style.css?v={v}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Yifan Jiang","alternateName":"江亦凡","jobTitle":"Ph.D. Student","affiliation":{{"@type":"Organization","name":"University of Southern California, Information Sciences Institute"}},"url":"https://yifanjiang-921.github.io/","sameAs":["https://scholar.google.com/citations?user=npRM7lYAAAAJ","https://github.com/1171-jpg","https://huggingface.co/YifanJ","https://www.linkedin.com/in/yifanj921/","https://orcid.org/0000-0003-2851-9210"]}}</script>
 </head>
 <body>
-""".format(t=esc(title), d=esc(desc), p=prefix)
+""".format(t=esc(title), d=esc(desc), p=prefix, v=VER)
 
 
 def nav(active, prefix):
@@ -136,9 +168,9 @@ def footer(prefix):
   <span>© 2026 Yifan Jiang · Last updated Dec 2026</span>
   <a href="https://mapmyvisitors.com/web/1bz4u" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?cl=ffffff&w=a&t=tt&d=gkn-U_brwSZBCjrX-hrFO9fDBz6rj7GVGzDyYwbp8GY&ct=ffffff" alt="Visitor map" loading="lazy"></a>
 </div></footer>
-<script src="{p}assets/site/site.js"></script>
+<script src="{p}assets/site/site.js?v={v}"></script>
 </body></html>
-""".format(p=prefix)
+""".format(p=prefix, v=VER)
 
 
 def build_home():
@@ -146,13 +178,14 @@ def build_home():
     out = [head("Yifan Jiang · USC ISI", "Yifan Jiang is a Ph.D. student at USC ISI working on reasoning in large language and multimodal models: evaluation, inference and training.", pre),
            nav("home", pre), '<div class="wrap">', sidebar(pre), '<main class="main">']
     # About + pillars
-    pill = "".join("""<div class="pillar" style="--c:var(--{k})"><h3>{n}</h3><p>{d}</p><a class="f" href="pub/#{k}">See {n} papers →</a></div>""".format(
-        k=k, n=n, d=esc(d)) for k, n, d in D.PILLARS)
+    pill = "".join("""<div class="pillar" style="--c:var(--{k})"><h3>{n}</h3><p>{d}</p><div class="bdgs">{b}</div></div>""".format(
+        k=k, n=n, d=esc(d), b=badges(k, pre)) for k, n, d in D.PILLARS)
     out.append('<section id="about"><h2>About Me</h2>%s<div class="pillars" id="research">%s</div></section>' % (D.ABOUT, pill))
     # News
     n_show = 8
-    items = "".join('<li%s><span class="d">%s</span><span>%s</span></li>' % (' class="hide"' if i >= n_show else "", d, h)
-                    for i, (d, h) in enumerate(D.NEWS))
+    items = "".join('<li class="%s%s"><span class="d">%s</span><span class="e">%s</span><span>%s%s</span></li>' % (
+        "hide " if i >= n_show else "", "new" if d >= "2026-08" else "", d, news_icon(h), h,
+        ' <span class="newb">NEW</span>' if d >= "2026-08" else "") for i, (d, h) in enumerate(D.NEWS))
     more = "Show all %d" % len(D.NEWS)
     out.append('<section id="news"><h2>News</h2><ul class="news">%s</ul><button class="btn" data-news-toggle data-more="%s">%s</button></section>' % (items, more, more))
     # Selected pubs
@@ -192,9 +225,9 @@ def build_pubs():
     out = [head("Publications · Yifan Jiang", "Full publication list of Yifan Jiang (USC ISI).", pre), nav("pub", pre),
            '<div class="wrap">', sidebar(pre), '<main class="main"><section><h2>Publications</h2>']
     cnt = lambda f: sum(1 for p in D.PAPERS if f == "all" or f in p["tags"] or (f == "first" and p.get("first")) or (f == "preprint" and p["kind"] == "preprint"))
-    chips = [("all", "All"), ("first", "First / co-first author"), ("eval", "Evaluation"), ("infer", "Inference"), ("train", "Training"), ("preprint", "Preprints")]
+    chips = [("all", "All"), ("first", "Lead author"), ("eval", "Evaluation"), ("infer", "Inference"), ("train", "Training"), ("preprint", "Preprints")]
     out.append('<div class="filters">%s<input class="search" type="search" placeholder="Search title, author, venue…" aria-label="Search publications"></div>' % "".join(
-        '<button class="chip%s" data-f="%s">%s<span class="ct">%d</span></button>' % (" on" if k == "all" else "", k, n, cnt(k)) for k, n in chips))
+        '<button class="chip%s" data-f="%s">%s</button>' % (" on" if k == "all" else "", k, n) for k, n in chips))
     out.append('<p style="font-size:13.5px;color:var(--muted);margin-top:-6px">* equal contribution · tags show which research angle each paper serves.</p>')
     pubs = [p for p in D.PAPERS if p["kind"] != "preprint"]
     pres = [p for p in D.PAPERS if p["kind"] == "preprint"]
