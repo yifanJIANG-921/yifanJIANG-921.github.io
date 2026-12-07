@@ -150,7 +150,7 @@ HONORS = [
 P = "assets/paper_image/"
 PAPERS = [
     # ---------------- 2026 ----------------
-    dict(key="harbor", short="Harbor-Index", year=2026, kind="conf", venue="NeurIPS 2026 D&B", tags=["eval", "train"], first=False, featured=False,
+    dict(key="harbor", short="Harbor-Index", year=2026, kind="conf", venue="NeurIPS 2026 D&B", tags=["eval"], first=False, featured=False,
          title="Harbor Adapters and Harbor-Index: Infrastructure and a Curated Meta-Dataset for Large-Scale Agentic Evaluation",
          authors="Harbor Team (126 authors), including Yifan Jiang", img=P + "harbor.png",
          links=[("Paper", "https://arxiv.org/abs/2609.04298"), ("Code", "https://github.com/harbor-framework/harbor"),
@@ -168,7 +168,7 @@ PAPERS = [
                 ("arXiv", "https://arxiv.org/abs/2511.11113"), ("Project", "https://videop2r.github.io/videop2r/"),
                 ("Code", "https://github.com/1171-jpg/videop2r"), ("Dataset", "https://huggingface.co/datasets/YifanJ/VideoP2R"), ("HF", "https://huggingface.co/papers/2511.11113")]),
     # ---------------- 2025 ----------------
-    dict(key="engage", short="Engage-for-All", year=2025, kind="conf", venue="ICCV 2025", tags=["infer", "train"], first=False, featured=False,
+    dict(key="engage", short="Engage-for-All", year=2025, kind="conf", venue="ICCV 2025", tags=["train"], first=False, featured=False,
          title="Engage for All: Making Ordinary Image Descriptions Appealing Again!",
          authors="Yuyan Chen, Yifan Jiang, Li Zhou, Jinghan Cao, Yu Guan, Ming Yang, Qingpei Guo", img=P + "charmnet.jpg",
          links=[("Paper", "https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Engage_for_All_Making_Ordinary_Image_Descriptions_Appealing_Again_ICCV_2025_paper.html"),
@@ -187,14 +187,14 @@ PAPERS = [
          links=[("Paper", "https://aclanthology.org/2025.emnlp-main.511"), ("arXiv", "https://arxiv.org/abs/2502.17521"),
                 ("Code", "https://github.com/SeekingDream/Static-to-Dynamic-LLMEval")],
          github="SeekingDream/Static-to-Dynamic-LLMEval"),
-    dict(key="redqueen", short="Red Queen", year=2025, kind="conf", venue="ACL 2025 Findings", tags=["eval", "infer", "train"], first=True, featured=True,
+    dict(key="redqueen", short="Red Queen", year=2025, kind="conf", venue="ACL 2025 Findings", tags=["eval", "infer"], first=True, featured=True,
          title="Red Queen: Exposing Latent Multi-Turn Risks in Large Language Models",
          authors="Yifan Jiang, Kriti Aggarwal, Tanmay Laud, Kashif Munir, Jay Pujara, Subhabrata Mukherjee",
          img=P + "red_queen_image.png",
          links=[("Paper", "https://aclanthology.org/2025.findings-acl.1311"), ("arXiv", "https://arxiv.org/abs/2409.17458"),
                 ("Project", "https://redqueen1011.github.io/"), ("Code", "https://github.com/kriti-hippo/red_queen"),
                 ("Dataset", "https://huggingface.co/datasets/YifanJ/Red_Queen")], github="kriti-hippo/red_queen"),
-    dict(key="columbus", short="COLUMBUS", year=2025, kind="conf", venue="AAAI 2025", tags=["eval", "infer"], first=False, featured=False,
+    dict(key="columbus", short="COLUMBUS", year=2025, kind="conf", venue="AAAI 2025", tags=["eval"], first=False, featured=False,
          title="COLUMBUS: Evaluating COgnitive Lateral Understanding through Multiple-choice reBUSes",
          authors="Koen Kraaijveld, Yifan Jiang, Kaixin Ma, Filip Ilievski", img=P + "columbus_image.png",
          note="Featured in BBC Future",
@@ -203,7 +203,7 @@ PAPERS = [
                 ("Dataset", "https://huggingface.co/datasets/koen-47/COLUMBUS"),
                 ("BBC", "https://www.bbc.com/future/article/20240912-what-riddles-teach-us-about-the-human-mind")]),
     # ---------------- 2024 ----------------
-    dict(key="marvel", short="MARVEL", year=2024, kind="conf", venue="NeurIPS 2024 D&B", tags=["eval", "infer"], first=True, featured=True,
+    dict(key="marvel", short="MARVEL", year=2024, kind="conf", venue="NeurIPS 2024 D&B", tags=["eval"], first=True, featured=True,
          title="MARVEL: Multidimensional Abstraction and Reasoning through Visual Evaluation and Learning",
          authors="Yifan Jiang*, Jiarui Zhang*, Kexuan Sun*, Zhivar Sourati, Kian Ahrabian, Kaixin Ma, Filip Ilievski, Jay Pujara",
          img=P + "marvel_image.png",
@@ -238,7 +238,7 @@ PAPERS = [
          links=[("Paper", "https://openaccess.thecvf.com/content/WACV2024/html/Chhikara_FIRE_Food_Image_to_REcipe_Generation_WACV_2024_paper.html"),
                 ("arXiv", "https://arxiv.org/abs/2308.14391"), ("Code", "https://github.com/prateekchhikara/FIRE")]),
     # ---------------- 2023 ----------------
-    dict(key="brainteaser", short="BRAINTEASER", year=2023, kind="conf", venue="EMNLP 2023", tags=["eval", "infer"], first=True, featured=True,
+    dict(key="brainteaser", short="BRAINTEASER", year=2023, kind="conf", venue="EMNLP 2023", tags=["eval"], first=True, featured=True,
          title="BRAINTEASER: Lateral Thinking Puzzles for Large Language Models",
          authors="Yifan Jiang, Filip Ilievski, Kaixin Ma, Zhivar Sourati", img=P + "brain_teaser_image.png",
          links=[("Paper", "https://aclanthology.org/2023.emnlp-main.885"), ("arXiv", "https://arxiv.org/abs/2310.05057"),
@@ -267,7 +267,7 @@ PAPERS = [
          title="Rethinking Hallucinations: A Cognitive-Inspired Taxonomy and Comprehensive Survey in LLMs, LVLMs and MLLMs",
          authors="Shao-Jun Xia*, Huixin Zhang*, Yifan Jiang*, Xiaoyang Chen, Yike Chen, Zitong Li, Zhongwei Wan, Anlan Sun", img=None,
          links=[("Paper", "https://www.isi.edu/results/publications/44642/rethinking-hallucinations-a-cognitive-inspired-taxonomy-and-comprehensive-survey-in-large-language-models-large-vision-language-models-and-multimodal-large-language-models")]),
-    dict(key="optics", short="OPTICS", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=False, featured=False,
+    dict(key="optics", short="OPTICS", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval"], first=False, featured=False,
          title="A Study of Commonsense Reasoning over Visual Object Properties (OPTICS, formerly ORBIT)",
          authors="Abhishek Kolari, Mohammadhossein Khojasteh, Yifan Jiang, Floris den Hengst, Filip Ilievski",
          img=P + "orbit-tax-500_page-0001.jpg",
