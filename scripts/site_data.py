@@ -137,9 +137,9 @@ TALKS = [
 ]
 
 SERVICE = [
-    ("Organizer", "SemEval-2024 Task 9: BRAINTEASER (task organizer &amp; track manager)"),
+    ("Organizer", "SemEval-2024 Task 9: BRAINTEASER at SemEval 2024, co-located with NAACL 2024 (task organizer &amp; track manager)"),
     ("Area Chair", "EMNLP 2026"),
-    ("Conference Reviewer", "NeurIPS 2025, 2026 · CVPR 2026 · ECCV 2026 · ICLR 2025 · ACL Rolling Review 2025 · COLING 2025 (main &amp; demo) · LREC 2026 · LREC-COLING 2024 · SemEval 2024 · IEEE SSCI 2025 · Neurosymbolic AI 2026"),
+    ("Conference Reviewer", "NeurIPS 2025, 2026 · CVPR 2026 · ECCV 2026 · ICLR 2025 · ACL Rolling Review 2025 · COLING 2025 (main &amp; demo) · LREC 2026 · LREC-COLING 2024 · SemEval @ NAACL 2024 · IEEE SSCI 2025 · Neurosymbolic AI 2026"),
     ("Workshop Reviewer", "MAR @ NeurIPS 2025 · RSI @ ICLR 2026 · UniMUG @ WACV 2027 · Analogy-ANGLE 2024, 2025"),
 ]
 
