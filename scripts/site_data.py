@@ -127,7 +127,7 @@ TALKS = [
 ]
 
 SERVICE = [
-    ("Organizer", "SemEval-2024 Task 9: BRAINTEASER at SemEval 2024, co-located with NAACL 2024 (task organizer &amp; track manager)"),
+    ("Organizer", "SemEval-2024 Task 9: A Novel Task Defying Common Sense, at SemEval 2024 co-located with NAACL 2024 (task organizer &amp; track manager)"),
     ("Area Chair", "EMNLP 2026"),
     ("Conference Reviewer", "NeurIPS 2025, 2026 · CVPR 2026 · ECCV 2026 · ICLR 2025 · ACL Rolling Review 2025 · COLING 2025 (main &amp; demo) · LREC 2026 · LREC-COLING 2024 · SemEval @ NAACL 2024 · IEEE SSCI 2025 · Neurosymbolic AI 2026"),
     ("Workshop Reviewer", "MAR @ NeurIPS 2025 · RSI @ ICLR 2026 · UniMUG @ WACV 2027 · Analogy-ANGLE 2024, 2025"),
@@ -207,9 +207,9 @@ PAPERS = [
          authors="Kian Ahrabian*, Zhivar Sourati*, Kexuan Sun*, Jiarui Zhang, Yifan Jiang, Fred Morstatter, Jay Pujara",
          img=P + "colm_image_1.png", note="Covered by ScienceDaily, EurekAlert and USC Viterbi News",
          links=[("Paper", "https://arxiv.org/abs/2401.12117"), ("HF", "https://huggingface.co/papers/2401.12117")]),
-    dict(key="semeval", short="SemEval Task 9", year=2024, kind="workshop", venue="SemEval @ NAACL 2024", tags=["eval"], first=True, featured=False,
+    dict(key="semeval", short="SemEval-2024 Task 9", year=2024, kind="workshop", venue="SemEval @ NAACL 2024", tags=["eval"], first=True, featured=False,
          title="SemEval-2024 Task 9: BRAINTEASER: A Novel Task Defying Common Sense",
-         authors="Yifan Jiang, Filip Ilievski, Kaixin Ma", img=P + "brain_teaser_image.png",
+         authors="Yifan Jiang, Filip Ilievski, Kaixin Ma", img=P + "semeval_results.png",
          note="Shared task co-located with NAACL 2024 (task organizer) · 182 teams, 483 submissions",
          links=[("Paper", "https://aclanthology.org/2024.semeval-1.274"), ("arXiv", "https://arxiv.org/abs/2404.16068"),
                 ("Website", "https://brainteasersem.github.io/"), ("Code", "https://github.com/1171-jpg/BrainTeaser")]),
