@@ -67,18 +67,18 @@ TAG_NAMES = {"eval": "Evaluation", "infer": "Inference", "train": "Training"}
 
 EXPERIENCE = [
     ("Amazon Prime Video", "Research Intern", "May 2026 – Nov 2026", "Seattle, WA", "assets/logos/amazon.com.png",
-     "with Rui Zhao, Jayakrishnan Unnikrishnan and Rohit Gupta"),
+     'with <a href="https://www.linkedin.com/in/rui-zhao-7855ab26/">Rui Zhao</a>, <a href="https://www.linkedin.com/in/jayakrishnan-unnikrishnan-86b14162/">Jayakrishnan Unnikrishnan</a> and <a href="https://www.linkedin.com/in/rohitguptahpf/">Rohit Gupta</a>'),
     ("Amazon Prime Video", "Research Intern", "May 2025 – Aug 2025", "Seattle, WA", "assets/logos/amazon.com.png",
-     "with Rui Zhao and Yueying Wang"),
+     'with <a href="https://www.linkedin.com/in/rui-zhao-7855ab26/">Rui Zhao</a> and <a href="https://www.linkedin.com/in/yueying-wang-stat/">Yueying Wang</a>'),
     ("Hippocratic AI", "Research Intern", "May 2024 – Aug 2024", "Palo Alto, CA", "assets/logos/hippocraticai.com.png",
-     "with Subhabrata Mukherjee and Kriti Aggarwal"),
+     'with <a href="https://subhomukherjee.com/">Subhabrata Mukherjee</a> and <a href="https://www.linkedin.com/in/kriti-agg/">Kriti Aggarwal</a>'),
     ("USC Information Sciences Institute", "Research Assistant", "May 2022 – Aug 2023", "Los Angeles, CA", "assets/logos/isi.edu.png", ""),
 ]
 
 EDUCATION = [
-    ("University of Southern California", "Ph.D. in Computer Science", "2023 – present", "GPA 3.75/4.0 · Advisor: Jay Pujara"),
-    ("University of Southern California", "M.S. in Computer Science (Honor Program)", "2022 – 2023", "GPA 3.9/4.0 · Advisor: Filip Ilievski"),
-    ("Southern University of Science and Technology", "B.S. in Computer Science", "2017 – 2021", "Advisor: Xuan Song"),
+    ("University of Southern California", "Ph.D. in Computer Science", "2023 – present", 'GPA 3.75/4.0 · Advisor: <a href="https://www.jaypujara.org/">Jay Pujara</a>'),
+    ("University of Southern California", "M.S. in Computer Science (Honor Program)", "2022 – 2023", 'GPA 3.9/4.0 · Advisor: <a href="https://www.ilievski.info/">Filip Ilievski</a>'),
+    ("Southern University of Science and Technology", "B.S. in Computer Science", "2017 – 2021", 'Advisor: <a href="https://sai.jlu.edu.cn/info/1094/4545.htm">Xuan Song</a>'),
     ("University of California, Berkeley", "Exchange Program in Computer Science", "Spring 2020", ""),
 ]
 

@@ -244,3 +244,5 @@ footer img{max-width:220px;opacity:.85}
 .two .xp .dt{grid-column:2;text-align:left;font-size:12.5px;white-space:normal}
 .two .xp .dt br{display:none}
 .two .xp .s{font-size:13px}
+.xp .s a{color:var(--ink2);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent2) 45%,transparent);text-underline-offset:2px}
+.xp .s a:hover{color:var(--accent)}

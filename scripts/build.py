@@ -207,12 +207,12 @@ def build_home():
     for org, role, dt, loc, logo, note in D.EXPERIENCE:
         lg = '<img src="%s" alt="">' % logo if logo else "<span>ISI</span>"
         xp.append('<div class="it"><div class="lg">%s</div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s · %s</div></div>' % (
-            lg, esc(org), esc(role), (" · " + esc(note)) if note else "", esc(dt), esc(loc)))
+            lg, esc(org), esc(role), (" · " + note) if note else "", esc(dt), esc(loc)))
     XP_HTML = '<section id="experience" class="col"><h2>Experience</h2><div class="xp">%s</div></section>' % "".join(xp)
     EDU_LOGO = {"University of Southern California": "usc.edu", "Southern University of Science and Technology": "sustech",
                 "University of California, Berkeley": "berkeley.edu"}
     ed = "".join('<div class="it"><div class="lg"><img src="assets/logos/%s.png" alt=""></div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s</div></div>' % (
-        EDU_LOGO[s_], esc(s_), esc(deg), (" · " + esc(a)) if a else "", esc(dt)) for s_, deg, dt, a in D.EDUCATION)
+        EDU_LOGO[s_], esc(s_), esc(deg), (" · " + a) if a else "", esc(dt)) for s_, deg, dt, a in D.EDUCATION)
     ED_HTML = '<section id="education" class="col"><h2>Education</h2><div class="xp">%s</div></section>' % ed
     out.insert(NEWS_POS, '<div class="two">%s%s</div>' % (XP_HTML, ED_HTML))
     # Talks & media
