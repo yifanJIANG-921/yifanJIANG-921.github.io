@@ -89,7 +89,7 @@ NEWS = [
     ("2026-08", 'First-author paper <a href="https://arxiv.org/abs/2606.14240"><b>AFFORDANCE20Q</b></a> accepted to <span class="v">EMNLP 2026 Findings</span>.'),
     ("2026-07", 'Serving as an <b>Area Chair</b> for <span class="v">EMNLP 2026</span> — my first time in this role.'),
     ("2026-06", 'Invited talk on video understanding at <b>GMI Cloud × NVIDIA Night</b> (<a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7468904814178000896/">post</a>).'),
-    ("2026-05", 'Started my second research internship at <b>Amazon Prime Video</b>.'),
+    ("2026-05", 'Started my third research internship, returning to <b>Amazon Prime Video</b>.'),
     ("2026-02", 'First-author paper <a href="https://openaccess.thecvf.com/content/CVPR2026F/html/Jiang_VIDEOP2R_Video_Understanding_from_Perception_to_Reasoning_CVPRF_2026_paper.html"><b>VIDEOP2R</b></a> accepted to <span class="v">CVPR 2026 Findings</span>.'),
     ("2025-11", '<a href="https://huggingface.co/papers/2511.11113"><b>VIDEOP2R</b></a> ranked <b>#1 Paper of the Day</b> on Hugging Face Daily Papers.'),
     ("2025-10", '<a href="https://openaccess.thecvf.com/content/ICCV2025/html/Chen_Engage_for_All_Making_Ordinary_Image_Descriptions_Appealing_Again_ICCV_2025_paper.html"><b>Engage for All</b></a> accepted to <span class="v">ICCV 2025</span>.'),
