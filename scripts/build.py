@@ -14,6 +14,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import site_data as D  # noqa: E402
+from _logos import LOGOS  # noqa: E402
 
 esc = html.escape
 import time
@@ -55,7 +56,7 @@ def vshort(p):
 
 
 def badges(tag, prefix):
-    ps = sorted([p for p in D.PAPERS if tag in p["tags"]], key=lambda p: (-p["year"], p["kind"] == "preprint"))
+    ps = sorted([p for p in D.PAPERS if tag in p["tags"] and not p.get("survey")], key=lambda p: (-p["year"], p["kind"] == "preprint"))
     out = []
     for p in ps:
         right = "" if p["kind"] == "preprint" else '<span class="r">%s</span>' % esc(vshort(p))
@@ -154,7 +155,7 @@ def paper_card(p, prefix):
     note = '<p class="note">★ %s</p>' % esc(p["note"]) if p.get("note") else ""
     main_link = p["links"][0][1] if p["links"] else "#"
     return """<article class="paper" id="{k}" data-f="{f}">
-  <div class="thumb">{th}{vb}</div>
+  <div class="thumb">{th}</div>
   <div>
     <p class="t"><a href="{ml}" rel="noopener">{t}</a></p>
     <p class="au">{au}</p>
@@ -206,14 +207,23 @@ def build_home():
         xp.append('<div class="it"><div class="lg">%s</div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s<br>%s</div></div>' % (
             lg, esc(org), esc(role), (" · " + esc(note)) if note else "", esc(dt), esc(loc)))
     out.append('<section id="experience"><h2>Experience</h2><div class="xp">%s</div></section>' % "".join(xp))
-    ed = "".join('<div class="it"><div class="lg"><span>%s</span></div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s</div></div>' % (
-        "USC" if "Southern California" in s else ("SUS" if "Southern University" in s else "UCB"), esc(s), esc(deg), (" · " + esc(a)) if a else "", esc(dt))
-        for s, deg, dt, a in D.EDUCATION)
+    EDU_LOGO = {"University of Southern California": "usc.edu", "Southern University of Science and Technology": "sustech.edu.cn",
+                "University of California, Berkeley": "berkeley.edu"}
+    ed = "".join('<div class="it"><div class="lg"><img src="assets/logos/%s.png" alt=""></div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s</div></div>' % (
+        EDU_LOGO[s_], esc(s_), esc(deg), (" · " + esc(a)) if a else "", esc(dt)) for s_, deg, dt, a in D.EDUCATION)
     out.append('<section id="education"><h2>Education</h2><div class="xp">%s</div></section>' % ed)
     # Talks & media
-    tm = "".join('<li><span class="src">%s</span> — <a href="%s">%s</a><span class="d">%s</span></li>' % (esc(a), esc(u), esc(b), d) for a, b, d, u in D.TALKS)
-    md = "".join('<li><span class="src">%s</span> — <a href="%s">%s</a><span class="d">%s</span></li>' % (esc(a), esc(u), esc(b), d) for a, b, d, u in D.MEDIA)
-    out.append('<section id="talks"><h2>Talks &amp; Media</h2><ul class="ml">%s%s</ul></section>' % (tm, md))
+    def card(kind, src, title, d, u):
+        lg = LOGOS.get(src)
+        img = '<img src="assets/logos/%s.png" alt="">' % lg if lg else "<span>%s</span>" % esc(src[:2])
+        return ('<a class="mc" href="%s" rel="noopener"><div class="lg">%s</div><div class="tx"><div class="hd"><span class="k k-%s">%s</span>'
+                '<span class="src">%s</span><span class="d">%s</span></div><div class="ti">%s</div></div></a>') % (
+            esc(u), img, kind.lower(), kind, esc(src), d, esc(title))
+    cards = [card("Talk", a, b, d, u) for a, b, d, u in D.TALKS]
+    for a, b, d, u in D.MEDIA:
+        kind = "Podcast" if "podcast" in a.lower() else ("Award" if "#1" in b else "Media")
+        cards.append(card(kind, a.replace(" (podcast)", ""), b, d, u))
+    out.append('<section id="talks"><h2>Talks &amp; Media</h2><div class="mcs">%s</div></section>' % "".join(cards))
     # Service + honors
     sv = "".join("<dt>%s</dt><dd>%s</dd>" % (esc(k), v) for k, v in D.SERVICE)
     out.append('<section id="service"><h2>Academic Service</h2><dl class="kv">%s</dl></section>' % sv)

@@ -66,13 +66,13 @@ PILLARS = [
 TAG_NAMES = {"eval": "Evaluation", "infer": "Inference", "train": "Training"}
 
 EXPERIENCE = [
-    ("Amazon Prime Video", "Research Intern", "May 2026 – Nov 2026", "Seattle, WA", "assets/amazon_logo.png",
+    ("Amazon Prime Video", "Research Intern", "May 2026 – Nov 2026", "Seattle, WA", "assets/logos/amazon.com.png",
      "with Rui Zhao, Jayakrishnan Unnikrishnan and Rohit Gupta"),
-    ("Amazon Prime Video", "Research Intern", "May 2025 – Aug 2025", "Seattle, WA", "assets/amazon_logo.png",
+    ("Amazon Prime Video", "Research Intern", "May 2025 – Aug 2025", "Seattle, WA", "assets/logos/amazon.com.png",
      "with Rui Zhao and Yueying Wang"),
-    ("Hippocratic AI", "Research Intern", "May 2024 – Aug 2024", "Palo Alto, CA", "assets/main-hippocratic-logo-full-color.png",
+    ("Hippocratic AI", "Research Intern", "May 2024 – Aug 2024", "Palo Alto, CA", "assets/logos/hippocraticai.com.png",
      "with Subhabrata Mukherjee and Kriti Aggarwal"),
-    ("USC Information Sciences Institute", "Research Assistant", "May 2022 – Aug 2023", "Los Angeles, CA", None, ""),
+    ("USC Information Sciences Institute", "Research Assistant", "May 2022 – Aug 2023", "Los Angeles, CA", "assets/logos/isi.edu.png", ""),
 ]
 
 EDUCATION = [
@@ -176,7 +176,7 @@ PAPERS = [
          links=[("Paper", "https://arxiv.org/abs/2506.01713"), ("Project", "https://srpo.pages.dev/"),
                 ("Code", "https://github.com/SUSTechBruce/SRPO_MLLMs"), ("HF", "https://huggingface.co/papers/2506.01713")],
          github="SUSTechBruce/SRPO_MLLMs"),
-    dict(key="contam", short="Contamination Survey", year=2025, kind="conf", venue="EMNLP 2025", tags=["eval", "train"], first=False, featured=False,
+    dict(key="contam", survey=True, short="Contamination Survey", year=2025, kind="conf", venue="EMNLP 2025", tags=["eval", "train"], first=False, featured=False,
          title="Benchmarking Large Language Models Under Data Contamination: A Survey from Static to Dynamic Evaluation",
          authors="Simin Chen, Yiming Chen, Zexin Li, Yifan Jiang, Zhongwei Wan, Yixin He, Dezhi Ran, Tianle Gu, Haizhou Li, Tao Xie, Baishakhi Ray",
          img=P + "data_contamination.jpg",
@@ -248,18 +248,18 @@ PAPERS = [
     # ---------------- Preprints ----------------
     dict(key="webharbor", short="WebHarbor", year=2026, kind="preprint", venue="Preprint 2026", tags=["eval", "train"], first=False, featured=False,
          title="WebHarbor: Docking Real Websites for Evolving GUI Agent Environments",
-         authors="WebHarbor Team (57 authors); Yifan Jiang as core contributor", img=None,
+         authors="WebHarbor Team (57 authors); Yifan Jiang as core contributor", img=P + "webharbor.png",
          links=[("Paper", "https://arxiv.org/abs/2611.03634"), ("Code", "https://github.com/aiming-lab/WebHarbor"),
                 ("HF", "https://huggingface.co/papers/2611.03634")], github="aiming-lab/WebHarbor"),
     dict(key="orgdesign", short="Agent Org Design", year=2026, kind="preprint", venue="Preprint 2026", tags=["infer"], first=False, featured=False,
          title="Automated Multi-Agent Organization Design: From Architecture Search to Organizational Learning",
-         authors="Shao-Jun Xia, Yuner Zhang, Huixin Zhang, Di Wang, Yifan Jiang, Liangxi Liu", img=None,
+         authors="Shao-Jun Xia, Yuner Zhang, Huixin Zhang, Di Wang, Yifan Jiang, Liangxi Liu", img=P + "orgdesign.png",
          links=[("Paper", "https://arxiv.org/abs/2610.27531")]),
     dict(key="structmap", short="Structural Mapping", year=2026, kind="preprint", venue="Preprint 2026", tags=["infer"], first=False, featured=False,
          title="Enhancing Structural Mapping with LLM-derived Abstractions for Analogical Reasoning in Narratives",
-         authors="Mohammadhossein Khojasteh, Yifan Jiang, Stefano De Giorgis, Frank van Harmelen, Filip Ilievski", img=None,
+         authors="Mohammadhossein Khojasteh, Yifan Jiang, Stefano De Giorgis, Frank van Harmelen, Filip Ilievski", img=P + "structmap.jpg",
          links=[("Paper", "https://arxiv.org/abs/2603.29997")]),
-    dict(key="halluc", short="Hallucination Survey", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
+    dict(key="halluc", survey=True, short="Hallucination Survey", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
          title="Rethinking Hallucinations: A Cognitive-Inspired Taxonomy and Comprehensive Survey in LLMs, LVLMs and MLLMs",
          authors="Shao-Jun Xia*, Huixin Zhang*, Yifan Jiang*, Xiaoyang Chen, Yike Chen, Zitong Li, Zhongwei Wan, Anlan Sun", img=None,
          links=[("Paper", "https://www.isi.edu/results/publications/44642/rethinking-hallucinations-a-cognitive-inspired-taxonomy-and-comprehensive-survey-in-large-language-models-large-vision-language-models-and-multimodal-large-language-models")]),
@@ -269,7 +269,7 @@ PAPERS = [
          img=P + "orbit-tax-500_page-0001.jpg",
          links=[("Paper", "https://arxiv.org/abs/2508.10956"), ("Code", "https://github.com/AbhishekKolari/OPTICS"),
                 ("Dataset", "https://huggingface.co/datasets/Abk802/OPTICS")]),
-    dict(key="fullstack", short="Full-Stack Safety", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "train"], first=False, featured=False,
+    dict(key="fullstack", survey=True, short="Full-Stack Safety", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "train"], first=False, featured=False,
          title="A Comprehensive Survey in LLM(-Agent) Full Stack Safety: Data, Training and Deployment",
          authors="Kun Wang, Guibin Zhang, Zhenhong Zhou, et al. (103 authors), including Yifan Jiang", img=P + "Agent.png",
          links=[("Paper", "https://arxiv.org/abs/2504.15585"), ("HF", "https://huggingface.co/papers/2504.15585")]),
