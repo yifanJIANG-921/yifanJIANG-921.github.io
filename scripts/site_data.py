@@ -113,8 +113,8 @@ NEWS = [
 MEDIA = [
     # (source, title, date, url, [(also-on label, url), ...])
     ("机器之心 Synced", "VLM记忆机制最新综述，从 When, Where, What, How 四个维度看懂记忆 (our VLM memory taxonomy)", "2026-11",
-     "https://news.qq.com/rain/a/20261116A08M2X00",
-     [("Zhihu", "https://zhuanlan.zhihu.com/p/2105690638436004365"), ("NetEase", "https://m.163.com/tech/article/LBS3RIBP0511AQHO.html"),
+     "https://mp.weixin.qq.com/s/furrdf9a41nhSeW_W04F7Q",
+     [("Tencent News", "https://news.qq.com/rain/a/20261116A08M2X00"), ("Zhihu", "https://zhuanlan.zhihu.com/p/2105690638436004365"), ("NetEase", "https://m.163.com/tech/article/LBS3RIBP0511AQHO.html"),
       ("Toutiao", "https://www.toutiao.com/article/7708646595432153615/")]),
     ("BBC Future", "When robots can't riddle: what puzzles reveal about the depths of our own minds (our rebus study, COLUMBUS)", "2024-09",
      "https://www.bbc.com/future/article/20240912-what-riddles-teach-us-about-the-human-mind",
@@ -278,7 +278,7 @@ PAPERS = [
          title="Memory in Vision-Language Models: Taxonomy, Mechanisms, and Applications",
          authors="Shao-Jun Xia, Yizhuo He, Jiashen Liu, Yuner Zhang, Yifan Jiang, Xiaoyang Chen, Liangxi Liu, Chenwen Luo, Jinbao Wang", img=None,
          note="Covered by 机器之心 (Synced)",
-         links=[("Paper", "https://www.preprints.org/manuscript/202607.1539"), ("Code", "https://github.com/Xzcv-hub/Awesome-Memory-in-VLM"), ("机器之心", "https://news.qq.com/rain/a/20261116A08M2X00")]),
+         links=[("Paper", "https://www.preprints.org/manuscript/202607.1539"), ("Code", "https://github.com/Xzcv-hub/Awesome-Memory-in-VLM"), ("机器之心", "https://mp.weixin.qq.com/s/furrdf9a41nhSeW_W04F7Q")]),
     dict(key="halluc", server="SSRN", short="Hallucination Taxonomy", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
          title="Rethinking Hallucinations in LLMs, VLMs, and MLLMs: A Cognitive-Inspired Taxonomy and Survey",
          authors="Shao-Jun Xia*, Yifan Jiang*, Xiaoyang Chen, Yizhuo He, Zitong Li, Zhongwei Wan, Anlan Sun, Hao Zheng, Jay Pujara", img=None,
