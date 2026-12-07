@@ -169,3 +169,12 @@ footer img{max-width:220px;opacity:.85}
 .bdg{max-width:100%}
 .bdg .l{white-space:nowrap}
 .bdg .r{white-space:nowrap}
+
+/* pillars as three compact rows */
+.pillars{grid-template-columns:1fr!important;gap:10px}
+.pillar{display:grid!important;grid-template-columns:118px 1fr;gap:4px 16px;padding:12px 16px;border-top:none;border-left:4px solid var(--c);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 8%,var(--card)),var(--card) 45%)}
+.pillar h3{grid-row:1/3;margin:2px 0 0;font-size:16px}
+.pillar p{font-size:14px}
+.pillar .bdgs{margin-top:6px}
+@media (max-width:640px){.pillar{grid-template-columns:1fr}.pillar h3{grid-row:auto}}
