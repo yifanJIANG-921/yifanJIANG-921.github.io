@@ -112,7 +112,7 @@ NEWS = [
 
 MEDIA = [
     # (source, title, date, url, [(also-on label, url), ...])
-    ("机器之心 Synced", "VLM记忆机制最新综述，从 When, Where, What, How 四个维度看懂记忆 (our VLM memory taxonomy)", "2026-11",
+    ("Synced (机器之心)", "Latest survey on VLM memory: understanding memory through When, Where, What and How (our VLM memory taxonomy)", "2026-11",
      "https://mp.weixin.qq.com/s/furrdf9a41nhSeW_W04F7Q",
      [("Tencent News", "https://news.qq.com/rain/a/20261116A08M2X00"), ("Zhihu", "https://zhuanlan.zhihu.com/p/2105690638436004365"), ("NetEase", "https://m.163.com/tech/article/LBS3RIBP0511AQHO.html"),
       ("Toutiao", "https://www.toutiao.com/article/7708646595432153615/")]),
@@ -132,10 +132,10 @@ MEDIA = [
      "https://medium.com/@jenray1986/beyond-the-black-box-how-videop2r-decouples-perception-from-reasoning-to-revolutionize-video-ai-c4881c43f0ef", []),
     ("Daily Paper Cast (podcast)", "Episode on VIDEOP2R: Video Understanding from Perception to Reasoning", "2025-11", "https://share.transistor.fm/s/62f92c1a", []),
     ("ISI News", "ISI at ACL 2025: Red Queen and multi-turn jailbreak risks", "2025-07", "https://www.isi.edu/news/79180/isi-at-acl-2025/", []),
-    ("科技行者 TechWalker", "SRPO: reflection-aware RL for multimodal reasoning (Chinese coverage)", "2025-06",
+    ("TechWalker (科技行者)", "SRPO: reflection-aware RL for multimodal reasoning (Chinese coverage)", "2025-06",
      "https://www.techwalker.com/2025/0605/3167294.shtml",
      [("Tencent News", "https://news.qq.com/rain/a/20250605A07UJP00"), ("NetEase", "https://m.163.com/dy/article/K1B1BD0205118UGF.html")]),
-    ("量子位 QbitAI", "First full-stack LLM safety survey (Chinese coverage of our Full Stack Safety survey)", "2025-04", "https://hub.baai.ac.cn/view/45238", []),
+    ("QbitAI (量子位)", "First full-stack LLM safety survey (Chinese coverage of our Full Stack Safety survey)", "2025-04", "https://hub.baai.ac.cn/view/45238", []),
     ("USC Viterbi / ISI News", "USC @ EMNLP 2023: BRAINTEASER", "2023-12", "https://www.isi.edu/news/61956/usc-emnlp-2023/", []),
 ]
 
@@ -277,8 +277,8 @@ PAPERS = [
     dict(key="vlmmem", server="Preprints", short="VLM Memory Taxonomy", year=2026, kind="preprint", venue="Preprint 2026", tags=["infer"], first=False, featured=False,
          title="Memory in Vision-Language Models: Taxonomy, Mechanisms, and Applications",
          authors="Shao-Jun Xia, Yizhuo He, Jiashen Liu, Yuner Zhang, Yifan Jiang, Xiaoyang Chen, Liangxi Liu, Chenwen Luo, Jinbao Wang", img=None,
-         note="Covered by 机器之心 (Synced)",
-         links=[("Paper", "https://www.preprints.org/manuscript/202607.1539"), ("Code", "https://github.com/Xzcv-hub/Awesome-Memory-in-VLM"), ("机器之心", "https://mp.weixin.qq.com/s/furrdf9a41nhSeW_W04F7Q")]),
+         note="Covered by Synced (机器之心)",
+         links=[("Paper", "https://www.preprints.org/manuscript/202607.1539"), ("Code", "https://github.com/Xzcv-hub/Awesome-Memory-in-VLM"), ("Synced", "https://mp.weixin.qq.com/s/furrdf9a41nhSeW_W04F7Q")]),
     dict(key="halluc", server="SSRN", short="Hallucination Taxonomy", year=2025, kind="preprint", venue="Preprint 2025", tags=["eval", "infer"], first=True, featured=False,
          title="Rethinking Hallucinations in LLMs, VLMs, and MLLMs: A Cognitive-Inspired Taxonomy and Survey",
          authors="Shao-Jun Xia*, Yifan Jiang*, Xiaoyang Chen, Yizhuo He, Zitong Li, Zhongwei Wan, Anlan Sun, Hao Zheng, Jay Pujara", img=None,
