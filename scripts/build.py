@@ -56,10 +56,10 @@ def vshort(p):
 
 
 def badges(tag, prefix):
-    ps = sorted([p for p in D.PAPERS if tag in p["tags"] and not p.get("survey")], key=lambda p: (-p["year"], p["kind"] == "preprint"))
+    ps = sorted([p for p in D.PAPERS if tag in p["tags"] and not p.get("survey")], key=lambda p: (p["kind"] == "preprint", -p["year"]))
     out = []
     for p in ps:
-        right = "" if p["kind"] == "preprint" else '<span class="r">%s</span>' % esc(vshort(p))
+        right = '<span class="r%s">%s</span>' % (" pre" if p["kind"] == "preprint" else "", esc(vshort(p)))
         out.append('<a class="bdg%s" href="%spub/#%s" title="%s"><span class="l">%s</span>%s</a>' % (
             " solo" if not right else "", prefix, p["key"], esc(p["title"]), esc(p["short"]), right))
     return "".join(out)

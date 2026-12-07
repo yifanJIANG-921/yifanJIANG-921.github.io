@@ -234,3 +234,4 @@ footer img{max-width:220px;opacity:.85}
 .pl::-webkit-scrollbar{display:none}
 .pl a,.pl img{flex:none}
 .paper .ve{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.bdg .r.pre{background:color-mix(in srgb,var(--c) 55%,#6b7280)}
