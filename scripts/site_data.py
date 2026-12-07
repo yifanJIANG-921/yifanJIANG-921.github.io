@@ -56,11 +56,11 @@ advised by Prof. Xuan Song.</p>
 
 PILLARS = [
     ("eval", "Evaluation",
-     "Do models truly reason? Benchmarks that separate reasoning from perception, memorization and shortcuts across text, images, video and agents."),
+     "Is it reasoning or recall? I build evaluations that separate genuine reasoning from memorization, data contamination and shortcut cues, and test whether models generalize from familiar settings to the unexpected and the entirely novel."),
     ("infer", "Inference",
-     "How should models reason at test time? Abstraction, analogy, interactive questioning, multi-turn dialogue and multi-agent organization, and the risks they bring."),
+     "How should models think at test time? I study how models pick out the signals that matter from noise, abstract and reason by analogy, and stay faithful and safe as reasoning unfolds over long, multi-turn interaction."),
     ("train", "Training",
-     "How do we teach models to reason? Reinforcement learning and post-training that move LLMs and image/video MLLMs from perception to reasoning, plus environments for training agents."),
+     "How do models learn to reason? I design training signals that ground reasoning in what the model actually perceives, rewarding the evidence and process behind an answer so that the skill transfers beyond the training distribution."),
 ]
 
 TAG_NAMES = {"eval": "Evaluation", "infer": "Inference", "train": "Training"}
