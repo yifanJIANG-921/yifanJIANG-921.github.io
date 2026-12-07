@@ -252,3 +252,7 @@ footer img{max-width:220px;opacity:.85}
 .also span{color:var(--muted);font-weight:600;margin-right:2px}
 .also a{padding:2px 8px;border-radius:999px;background:var(--accentbg);color:var(--accent);font-weight:600;text-decoration:none}
 .also a:hover{filter:brightness(.95)}
+/* equal-height rows across Experience / Education */
+.two section{display:flex;flex-direction:column}
+.two .xp{flex:1;grid-auto-rows:1fr}
+@media (max-width:980px){.two .xp{grid-auto-rows:auto}}
