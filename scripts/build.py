@@ -187,6 +187,7 @@ def build_home():
     pill = "".join("""<div class="pillar" style="--c:var(--{k})"><h3>{n}</h3><p>{d}</p><div class="bdgs">{b}</div></div>""".format(
         k=k, n=n, d=esc(d), b=badges(k, pre)) for k, n, d in D.PILLARS)
     out.append('<section id="about"><h2>About Me</h2>%s<div class="pillars" id="research">%s</div></section>' % (D.ABOUT, pill))
+    NEWS_POS = len(out)
     # News
     n_show = 8
     items = "".join('<li class="%s%s"><span class="d">%s</span><span class="e">%s</span><span>%s%s</span></li>' % (
@@ -205,14 +206,15 @@ def build_home():
     xp = []
     for org, role, dt, loc, logo, note in D.EXPERIENCE:
         lg = '<img src="%s" alt="">' % logo if logo else "<span>ISI</span>"
-        xp.append('<div class="it"><div class="lg">%s</div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s<br>%s</div></div>' % (
+        xp.append('<div class="it"><div class="lg">%s</div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s · %s</div></div>' % (
             lg, esc(org), esc(role), (" · " + esc(note)) if note else "", esc(dt), esc(loc)))
-    out.append('<section id="experience"><h2>Experience</h2><div class="xp">%s</div></section>' % "".join(xp))
+    XP_HTML = '<section id="experience" class="col"><h2>Experience</h2><div class="xp">%s</div></section>' % "".join(xp)
     EDU_LOGO = {"University of Southern California": "usc.edu", "Southern University of Science and Technology": "sustech",
                 "University of California, Berkeley": "berkeley.edu"}
     ed = "".join('<div class="it"><div class="lg"><img src="assets/logos/%s.png" alt=""></div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s</div></div>' % (
         EDU_LOGO[s_], esc(s_), esc(deg), (" · " + esc(a)) if a else "", esc(dt)) for s_, deg, dt, a in D.EDUCATION)
-    out.append('<section id="education"><h2>Education</h2><div class="xp">%s</div></section>' % ed)
+    ED_HTML = '<section id="education" class="col"><h2>Education</h2><div class="xp">%s</div></section>' % ed
+    out.insert(NEWS_POS, '<div class="two">%s%s</div>' % (XP_HTML, ED_HTML))
     # Talks & media
     def card(kind, src, title, d, u):
         lg = LOGOS.get(src)

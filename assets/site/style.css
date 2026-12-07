@@ -235,3 +235,12 @@ footer img{max-width:220px;opacity:.85}
 .pl a,.pl img{flex:none}
 .paper .ve{white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 .bdg .r.pre{background:color-mix(in srgb,var(--c) 55%,#6b7280)}
+
+/* experience + education side by side */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:44px}
+.two section{margin-bottom:0}
+@media (max-width:980px){.two{grid-template-columns:1fr}}
+.two .xp .it{grid-template-columns:40px 1fr;gap:10px;padding:9px 11px}
+.two .xp .dt{grid-column:2;text-align:left;font-size:12.5px;white-space:normal}
+.two .xp .dt br{display:none}
+.two .xp .s{font-size:13px}
