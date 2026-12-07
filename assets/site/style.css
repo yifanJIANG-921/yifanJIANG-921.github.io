@@ -178,3 +178,4 @@ footer img{max-width:220px;opacity:.85}
 .pillar p{font-size:14px}
 .pillar .bdgs{margin-top:6px}
 @media (max-width:640px){.pillar{grid-template-columns:1fr}.pillar h3{grid-row:auto}}
+.bdg.solo .l{background:var(--c)}

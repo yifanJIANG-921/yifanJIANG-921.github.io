@@ -56,8 +56,12 @@ def vshort(p):
 
 def badges(tag, prefix):
     ps = sorted([p for p in D.PAPERS if tag in p["tags"]], key=lambda p: (-p["year"], p["kind"] == "preprint"))
-    return "".join('<a class="bdg" href="%spub/#%s" title="%s"><span class="l">%s</span><span class="r">%s</span></a>' % (
-        prefix, p["key"], esc(p["title"]), esc(p["short"]), esc(vshort(p))) for p in ps)
+    out = []
+    for p in ps:
+        right = "" if p["kind"] == "preprint" else '<span class="r">%s</span>' % esc(vshort(p))
+        out.append('<a class="bdg%s" href="%spub/#%s" title="%s"><span class="l">%s</span>%s</a>' % (
+            " solo" if not right else "", prefix, p["key"], esc(p["title"]), esc(p["short"]), right))
+    return "".join(out)
 
 
 NEWS_ICON = [("#1", "🏆"), ("Area Chair", "⭐"), ("talk", "🎤"), ("featured", "📰"), ("Organized", "🧩"),
