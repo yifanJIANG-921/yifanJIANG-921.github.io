@@ -122,18 +122,19 @@ def sidebar(prefix):
     <p class="role">{title}<br><a href="{au}">{affil}</a><br>{loc}</p>
   </div>
   <div class="stats" data-scholar="{p}data/scholar.json">
+    <a class="sh" href="https://scholar.google.com/citations?user=npRM7lYAAAAJ" rel="noopener">{gs}Google Scholar</a>
     <div class="row">
-      <div><div class="n" data-k="c">{c:,}</div><div class="l">Citations</div></div>
-      <div><div class="n" data-k="h">{h}</div><div class="l">h-index</div></div>
-      <div><div class="n" data-k="i">{i}</div><div class="l">i10</div></div>
+      <div class="cell"><div class="n" data-k="c">{c:,}</div><div class="l">Citations</div></div>
+      <div class="cell"><div class="n" data-k="h">{h}</div><div class="l">h-index</div></div>
+      <div class="cell"><div class="n" data-k="i">{i}</div><div class="l">i10-index</div></div>
     </div>
-    <div class="src"><a href="https://scholar.google.com/citations?user=npRM7lYAAAAJ">Google Scholar</a> · updated <span data-k="u">{u}</span></div>
+    <div class="src">Updated <span data-k="u">{u}</span></div>
   </div>
   <ul class="lk">{links}</ul>
 </aside>
 """.format(p=prefix, photo=P["photo"], name=esc(P["name"]), zh=esc(P["name_zh"]), title=esc(P["title"]),
            au=P["affil_url"], affil=esc(P["affil"]), loc=esc(P["location"]), c=s["citations"], h=s["h_index"],
-           i=s["i10_index"], u=s["updated"], links=links)
+           i=s["i10_index"], u=s["updated"], links=links, gs=icon("scholar"))
 
 
 def paper_card(p, prefix):
@@ -207,7 +208,7 @@ def build_home():
         xp.append('<div class="it"><div class="lg">%s</div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s<br>%s</div></div>' % (
             lg, esc(org), esc(role), (" · " + esc(note)) if note else "", esc(dt), esc(loc)))
     out.append('<section id="experience"><h2>Experience</h2><div class="xp">%s</div></section>' % "".join(xp))
-    EDU_LOGO = {"University of Southern California": "usc.edu", "Southern University of Science and Technology": "sustech.edu.cn",
+    EDU_LOGO = {"University of Southern California": "usc.edu", "Southern University of Science and Technology": "sustech",
                 "University of California, Berkeley": "berkeley.edu"}
     ed = "".join('<div class="it"><div class="lg"><img src="assets/logos/%s.png" alt=""></div><div><div class="w">%s</div><div class="s">%s%s</div></div><div class="dt">%s</div></div>' % (
         EDU_LOGO[s_], esc(s_), esc(deg), (" · " + esc(a)) if a else "", esc(dt)) for s_, deg, dt, a in D.EDUCATION)
@@ -215,7 +216,10 @@ def build_home():
     # Talks & media
     def card(kind, src, title, d, u):
         lg = LOGOS.get(src)
-        img = '<img src="assets/logos/%s.png" alt="">' % lg if lg else "<span>%s</span>" % esc(src[:2])
+        if src.startswith("BBC"):
+            img = '<span class="bbc"><i>B</i><i>B</i><i>C</i></span>'
+        else:
+            img = '<img src="assets/logos/%s.png" alt="">' % lg if lg else "<span>%s</span>" % esc(src[:2])
         return ('<a class="mc" href="%s" rel="noopener"><div class="lg">%s</div><div class="tx"><div class="hd"><span class="k k-%s">%s</span>'
                 '<span class="src">%s</span><span class="d">%s</span></div><div class="ti">%s</div></div></a>') % (
             esc(u), img, kind.lower(), kind, esc(src), d, esc(title))
@@ -225,10 +229,16 @@ def build_home():
         cards.append(card(kind, a.replace(" (podcast)", ""), b, d, u))
     out.append('<section id="talks"><h2>Talks &amp; Media</h2><div class="mcs">%s</div></section>' % "".join(cards))
     # Service + honors
-    sv = "".join("<dt>%s</dt><dd>%s</dd>" % (esc(k), v) for k, v in D.SERVICE)
-    out.append('<section id="service"><h2>Academic Service</h2><dl class="kv">%s</dl></section>' % sv)
-    hn = "".join("<dt>%s</dt><dd>%s</dd>" % (y, esc(t)) for y, t in D.HONORS)
-    out.append('<section id="honors"><h2>Honors</h2><dl class="kv">%s</dl></section>' % hn)
+    ROLE = {"Organizer": ("🧩", "var(--gold)"), "Area Chair": ("⭐", "var(--hot)"),
+            "Conference Reviewer": ("📝", "var(--accent2)"), "Workshop Reviewer": ("🔍", "var(--train)")}
+    sv = []
+    for k, v in D.SERVICE:
+        ic, col = ROLE.get(k, ("•", "var(--accent2)"))
+        chips = "".join('<span class="vc">%s</span>' % x.strip() for x in v.split(" · "))
+        sv.append('<div class="svc" style="--c:%s"><div class="sh2"><span class="ic">%s</span>%s</div><div class="vcs">%s</div></div>' % (col, ic, esc(k), chips))
+    out.append('<section id="service"><h2>Academic Service</h2><div class="svcs">%s</div></section>' % "".join(sv))
+    hn = "".join('<div class="hon"><span class="tr">🏆</span><span class="t">%s</span><span class="y">%s</span></div>' % (esc(t), y) for y, t in D.HONORS)
+    out.append('<section id="honors"><h2>Honors</h2><div class="hons">%s</div></section>' % hn)
     out.append("</main></div>")
     out.append(footer(pre))
     return "\n".join(out)

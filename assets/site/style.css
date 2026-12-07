@@ -198,3 +198,30 @@ footer img{max-width:220px;opacity:.85}
 .xp .it{padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
 .xp{gap:8px}
 .thumb .ph{background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 14%,#fff),color-mix(in srgb,var(--infer) 14%,#fff));width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+/* scholar card v2 */
+.stats{padding:12px 12px 10px;border:none;background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 10%,var(--card)),color-mix(in srgb,var(--infer) 8%,var(--card)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent2) 22%,transparent)}
+.stats .sh{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:8px;text-decoration:none}
+.stats .sh svg{width:15px;height:15px;fill:currentColor}
+.stats .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.stats .cell{background:var(--card);border-radius:9px;padding:8px 4px;text-align:center;box-shadow:var(--shadow)}
+.stats .n{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent2),var(--infer));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats .l{font-size:10.5px;letter-spacing:.04em;margin-top:2px}
+.stats .src{text-align:right;font-size:11px;margin-top:6px}
+/* BBC wordmark */
+.bbc{display:flex;gap:2px}
+.bbc i{font-style:normal;font-weight:800;font-size:10px;line-height:1;background:#000;color:#fff;width:11px;height:11px;display:flex;align-items:center;justify-content:center}
+
+/* service & honors */
+.svcs{display:grid;gap:10px}
+.svc{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:var(--radius);padding:12px 14px;background:var(--card);box-shadow:var(--shadow)}
+.sh2{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink)}
+.sh2 .ic{font-size:16px}
+.vcs{display:flex;flex-wrap:wrap;gap:6px}
+.vc{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--c);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.hons{display:grid;gap:8px}
+.hon{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--gold) 30%,var(--line))}
+.hon .tr{font-size:20px}.hon .t{font-weight:600;font-size:14.5px}
+.hon .y{font-size:12.5px;font-weight:700;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--card));padding:2px 10px;border-radius:999px}
