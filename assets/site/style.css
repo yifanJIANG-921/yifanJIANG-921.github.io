@@ -246,3 +246,9 @@ footer img{max-width:220px;opacity:.85}
 .two .xp .s{font-size:13px}
 .xp .s a{color:var(--ink2);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent2) 45%,transparent);text-underline-offset:2px}
 .xp .s a:hover{color:var(--accent)}
+.mc .ti{display:block;color:var(--ink2);text-decoration:none}
+.mc .ti:hover{color:var(--accent)}
+.also{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;align-items:center;font-size:11.5px}
+.also span{color:var(--muted);font-weight:600;margin-right:2px}
+.also a{padding:2px 8px;border-radius:999px;background:var(--accentbg);color:var(--accent);font-weight:600;text-decoration:none}
+.also a:hover{filter:brightness(.95)}

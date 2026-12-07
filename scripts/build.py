@@ -216,19 +216,23 @@ def build_home():
     ED_HTML = '<section id="education" class="col"><h2>Education</h2><div class="xp">%s</div></section>' % ed
     out.insert(NEWS_POS, '<div class="two">%s%s</div>' % (XP_HTML, ED_HTML))
     # Talks & media
-    def card(kind, src, title, d, u):
+    def card(kind, src, title, d, u, also=()):
         lg = LOGOS.get(src)
         if src.startswith("BBC"):
             img = '<span class="bbc"><i>B</i><i>B</i><i>C</i></span>'
         else:
             img = '<img src="assets/logos/%s.png" alt="">' % lg if lg else "<span>%s</span>" % esc(src[:2])
-        return ('<a class="mc" href="%s" rel="noopener"><div class="lg">%s</div><div class="tx"><div class="hd"><span class="k k-%s">%s</span>'
-                '<span class="src">%s</span><span class="d">%s</span></div><div class="ti">%s</div></div></a>') % (
-            esc(u), img, kind.lower(), kind, esc(src), d, esc(title))
+        al = ""
+        if also:
+            al = '<div class="also"><span>%s</span>%s</div>' % ("Also on" if kind != "Media" or "BBC" not in src else "Reprinted in",
+                "".join('<a href="%s" rel="noopener">%s</a>' % (esc(x), esc(n)) for n, x in also))
+        return ('<div class="mc"><div class="lg">%s</div><div class="tx"><div class="hd"><span class="k k-%s">%s</span>'
+                '<span class="src">%s</span><span class="d">%s</span></div><a class="ti" href="%s" rel="noopener">%s</a>%s</div></div>') % (
+            img, kind.lower(), kind, esc(src), d, esc(u), esc(title), al)
     cards = [card("Talk", a, b, d, u) for a, b, d, u in D.TALKS]
-    for a, b, d, u in D.MEDIA:
+    for a, b, d, u, also in D.MEDIA:
         kind = "Podcast" if "podcast" in a.lower() else ("Award" if "#1" in b else "Media")
-        cards.append(card(kind, a.replace(" (podcast)", ""), b, d, u))
+        cards.append(card(kind, a.replace(" (podcast)", ""), b, d, u, also))
     out.append('<section id="talks"><h2>Talks &amp; Media</h2><div class="mcs">%s</div></section>' % "".join(cards))
     # Service + honors
     ROLE = {"Organizer": ("🧩", "var(--gold)"), "Area Chair": ("⭐", "var(--hot)"),

@@ -111,21 +111,28 @@ NEWS = [
 ]
 
 MEDIA = [
-    ("BBC Future", "When robots can't riddle: what puzzles reveal about the depths of our own minds (our rebus study, COLUMBUS); reprinted in Spanish, Portuguese and Serbian outlets", "2024-09",
-     "https://www.bbc.com/future/article/20240912-what-riddles-teach-us-about-the-human-mind"),
-    ("ScienceDaily", "Can advanced AI solve visual puzzles and perform abstract reasoning? (our COLM 2024 study; also on EurekAlert and Neuroscience News)", "2024-10",
-     "https://sciencedaily.com/releases/2024/10/241009183543.htm"),
+    # (source, title, date, url, [(also-on label, url), ...])
+    ("BBC Future", "When robots can't riddle: what puzzles reveal about the depths of our own minds (our rebus study, COLUMBUS)", "2024-09",
+     "https://www.bbc.com/future/article/20240912-what-riddles-teach-us-about-the-human-mind",
+     [("24horas (Spanish)", "https://www.24horas.cl/internacional/noticias-bbc/acertijos-humanos-inteligencia-artificial"),
+      ("Correio Braziliense (Portuguese)", "https://www.correiobraziliense.com.br/mundo/2024/10/amp/6958600-por-que-robos-nao-conseguem-resolver-charadas.html"),
+      ("021.rs (Serbian)", "https://www.021.rs/story/BBC/414663/Robot-ili-covek-Ko-bolje-resava-zagonetke.html")]),
+    ("ScienceDaily", "Can advanced AI solve visual puzzles and perform abstract reasoning? (our COLM 2024 study)", "2024-10",
+     "https://sciencedaily.com/releases/2024/10/241009183543.htm",
+     [("EurekAlert", "https://www.eurekalert.org/news-releases/1060814"),
+      ("Neuroscience News", "https://neurosciencenews.com/ai-abstract-reasoning-27829/")]),
     ("USC Viterbi News", "Does ChatGPT Belong in Mensa? (nonverbal abstract reasoning in MLLMs)", "2024-10",
-     "https://viterbischool.usc.edu/news/2024/10/does-chatgpt-belong-in-mensa/"),
-    ("Hugging Face", "#1 Paper of the Day: VIDEOP2R (113 upvotes)", "2025-11", "https://huggingface.co/papers/2511.11113"),
+     "https://viterbischool.usc.edu/news/2024/10/does-chatgpt-belong-in-mensa/", []),
+    ("Hugging Face", "#1 Paper of the Day: VIDEOP2R (113 upvotes)", "2025-11", "https://huggingface.co/papers/2511.11113", []),
     ("Medium", "Beyond the black box: how VIDEOP2R decouples perception from reasoning to revolutionize video AI", "2025-11",
-     "https://medium.com/@jenray1986/beyond-the-black-box-how-videop2r-decouples-perception-from-reasoning-to-revolutionize-video-ai-c4881c43f0ef"),
-    ("Daily Paper Cast (podcast)", "Episode on VIDEOP2R: Video Understanding from Perception to Reasoning", "2025-11", "https://share.transistor.fm/s/62f92c1a"),
-    ("ISI News", "ISI at ACL 2025: Red Queen and multi-turn jailbreak risks", "2025-07", "https://www.isi.edu/news/79180/isi-at-acl-2025/"),
-    ("科技行者 TechWalker", "SRPO: reflection-aware RL for multimodal reasoning (Chinese coverage; syndicated to Tencent News and NetEase)", "2025-06",
-     "https://www.techwalker.com/2025/0605/3167294.shtml"),
-    ("量子位 QbitAI", "First full-stack LLM safety survey (Chinese coverage of our Full Stack Safety survey)", "2025-04", "https://hub.baai.ac.cn/view/45238"),
-    ("USC Viterbi / ISI News", "USC @ EMNLP 2023: BRAINTEASER", "2023-12", "https://www.isi.edu/news/61956/usc-emnlp-2023/"),
+     "https://medium.com/@jenray1986/beyond-the-black-box-how-videop2r-decouples-perception-from-reasoning-to-revolutionize-video-ai-c4881c43f0ef", []),
+    ("Daily Paper Cast (podcast)", "Episode on VIDEOP2R: Video Understanding from Perception to Reasoning", "2025-11", "https://share.transistor.fm/s/62f92c1a", []),
+    ("ISI News", "ISI at ACL 2025: Red Queen and multi-turn jailbreak risks", "2025-07", "https://www.isi.edu/news/79180/isi-at-acl-2025/", []),
+    ("科技行者 TechWalker", "SRPO: reflection-aware RL for multimodal reasoning (Chinese coverage)", "2025-06",
+     "https://www.techwalker.com/2025/0605/3167294.shtml",
+     [("Tencent News", "https://news.qq.com/rain/a/20250605A07UJP00"), ("NetEase", "https://m.163.com/dy/article/K1B1BD0205118UGF.html")]),
+    ("量子位 QbitAI", "First full-stack LLM safety survey (Chinese coverage of our Full Stack Safety survey)", "2025-04", "https://hub.baai.ac.cn/view/45238", []),
+    ("USC Viterbi / ISI News", "USC @ EMNLP 2023: BRAINTEASER", "2023-12", "https://www.isi.edu/news/61956/usc-emnlp-2023/", []),
 ]
 
 TALKS = [
