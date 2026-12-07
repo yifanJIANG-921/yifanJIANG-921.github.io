@@ -60,7 +60,7 @@ PILLARS = [
     ("infer", "Inference",
      "How should models think at test time? I study how models pick out the signals that matter from noise, abstract and reason by analogy, and stay faithful and safe as reasoning unfolds over long, multi-turn interaction."),
     ("train", "Training",
-     "How do models learn to reason? I design training signals that ground reasoning in what the model actually perceives, rewarding the evidence and process behind an answer so that the skill transfers beyond the training distribution."),
+     "How do models learn to reason? I design reinforcement learning algorithms with structured, process-aware rewards: instead of a single outcome score, they credit perception, intermediate reasoning and reflection separately, grounding reasoning in what the model actually perceives so that it transfers beyond the training distribution."),
 ]
 
 TAG_NAMES = {"eval": "Evaluation", "infer": "Inference", "train": "Training"}
